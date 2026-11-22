@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="src/icons/icon-128.png" width="88" height="88" alt="A-Traductor logo">
+  <img src="assets/brand/logo-v10.png" width="88" height="88" alt="A-Traductor logo">
   <h1>A-Traductor</h1>
   <p>Translate web pages, selected text, and documents with the services you choose.</p>
   <p><strong>Version 10.0.0</strong> · Chrome & Firefox · Manifest V3 · MPL-2.0</p>
