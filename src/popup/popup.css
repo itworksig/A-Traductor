@@ -321,3 +321,47 @@ body {
   transform: rotate(45deg);
   width: 0;
 }
+
+/* v10 workspace: shared surfaces, visible controls, keyboard focus. */
+:root { --surface:#fff; --canvas:#f5f6f8; --ink:#202b36; --muted:#697680; --line:#e2e7eb; --accent:#167568; --soft:#eaf5f1; }
+html, body, .popupShell { width:390px; }
+body { background:var(--surface); color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
+.popupShell { border:0; border-radius:0; box-shadow:none; background:var(--surface); padding:20px; }
+.popupShell::before { display:none; }
+.brand { display:flex; align-items:center; gap:10px; padding-bottom:20px; }
+.brand img { width:34px; height:34px; }
+.brand strong { font-size:17px; letter-spacing:-.4px; }
+.brand small { display:block; color:var(--muted); font-size:11px; margin-top:2px; }
+.popupActions { right:16px; top:20px; gap:2px; }
+.actionButton { color:var(--muted); }
+.workspaceNav { display:grid; grid-template-columns:repeat(3,1fr); padding:4px; gap:4px; border-radius:12px; background:var(--canvas); }
+.workspaceNav a { text-align:center; text-decoration:none; padding:9px 4px; font-size:13px; border-radius:8px; color:var(--muted); }
+.workspaceNav .active { background:var(--surface); color:var(--accent); box-shadow:0 1px 3px #00000012; font-weight:650; }
+#pageStatus { font-size:12px; color:var(--muted); line-height:1.6; margin:16px 0; overflow-wrap:anywhere; }
+#pageStatus.error { color:#bc423a; }
+.translationFields { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.translationFields label > span { font-size:11px; color:var(--muted); display:block; margin-bottom:6px; }
+.translationFields select { border:1px solid var(--line); border-radius:9px; background:var(--surface); color:var(--ink); width:100%; height:42px; padding:0 8px; font-size:13px; }
+.languageTabs { display:grid; margin:16px 0 0; border:0; gap:10px; }
+.tabButton { height:48px; border:1px solid var(--line); border-radius:10px; color:var(--ink); font-size:14px; background:var(--surface); }
+.tabButton[value]:not([value="original"]) { background:var(--accent); color:white; border-color:var(--accent); }
+.tabButton.w3-buttonSelected { background:var(--soft); color:var(--accent); border:1px solid var(--accent); }
+.tabMeta { color:var(--muted); font-size:10px; font-weight:400; }
+.popupContent { background:transparent; padding:12px 0; }
+#btnImproveTranslation { display:block; border:0; background:transparent; color:var(--accent); font-size:12px; padding:4px 0 12px; cursor:pointer; }
+.toggleRow { font-size:12px; font-weight:400; gap:10px; min-height:36px; color:var(--ink); line-height:1.5; }
+.w3-check { appearance:auto; accent-color:var(--accent); width:16px; height:16px; top:0; border:0; box-shadow:none!important; }
+.readingControls { border-top:1px solid var(--line); padding:14px 0; }
+.readingControls summary { color:var(--ink); cursor:pointer; font-size:12px; font-weight:600; }
+.popupHiddenControls { display:block; padding-top:10px; }
+#moreOrLess { display:none; }
+.footerService { padding:14px 0 0; border-radius:0; background:transparent; border-color:var(--line); justify-content:space-between; min-height:40px; }
+#serviceFooterLabel { background:var(--soft); color:var(--accent); border:0; box-shadow:none; font-size:11px; font-weight:500; padding:5px 10px; }
+#openSettings { background:none; border:0; color:var(--muted); font-size:12px; cursor:pointer; }
+#customOptionsMenu { background:var(--surface); border-color:var(--line); border-radius:12px; max-width:330px; }
+.customOption { color:var(--ink); font-weight:500; font-size:13px; }
+.customOption:hover, .actionButton:hover { background:var(--soft); color:var(--accent); }
+button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visible, input:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+button:disabled { opacity:.45; cursor:not-allowed; }
+body.dark { --surface:#192322; --canvas:#111a19; --ink:#edf4f1; --muted:#a2b4ae; --line:#344641; --accent:#69cbb2; --soft:#233c34; color-scheme:dark; }
+body.dark .tabButton[value]:not([value="original"]) { color:#102c24; }

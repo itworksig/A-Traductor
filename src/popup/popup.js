@@ -41,6 +41,8 @@ twpConfig
 
     function setCustomOptionsMenuVisible(visible) {
       $("#customOptionsMenu").hidden = !visible;
+      $("#btnMenu").setAttribute("aria-expanded", String(visible));
+      if (visible) $("#customOptionsMenu button")?.focus();
       $(".popupShell").classList.toggle("menuOpen", visible);
     }
 
@@ -56,6 +58,33 @@ twpConfig
       }
     });
 
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        setCustomOptionsMenuVisible(false);
+        $("#btnMenu").focus();
+      }
+    });
+    $("#openSettings").onclick = () => chrome.runtime.openOptionsPage();
+    const status = (key, error = false) => {
+      $("#pageStatus").textContent = twpI18n.getMessage(key);
+      $("#pageStatus").classList.toggle("error", error);
+    };
+    // Probe the top frame before enabling page actions. Restricted pages have no receiver.
+    let pageAvailable = false;
+    const pageButtons = [...document.querySelectorAll(".tabButton"), $("#btnRetranslatePage"), $("#btnImproveTranslation")];
+    pageButtons.forEach(button => button.disabled = true);
+    chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+        if (!tabs || !tabs[0] || !tabs[0].url) { checkedLastError(); return; }
+      if (chrome.runtime.lastError || !tabs[0]?.id) {
+        status("workspaceUnavailable", true);
+        return;
+      }
+      chrome.tabs.sendMessage(tabs[0].id, { action: "getCurrentPageLanguageState" }, { frameId: 0 }, state => {
+        pageAvailable = !chrome.runtime.lastError && !!state;
+        pageButtons.forEach(button => button.disabled = !pageAvailable);
+        status(pageAvailable ? (state === "translated" ? "workspaceActive" : "workspaceReady") : "workspaceUnavailable", !pageAvailable);
+      });
+    });
     let popupPanelSection = 0;
 
     function updatePopupSection() {
@@ -152,6 +181,7 @@ twpConfig
             currentWindow: true,
           },
           (tabs) => {
+        if (!tabs || !tabs[0] || !tabs[0].url) { checkedLastError(); return; }
             chrome.tabs.sendMessage(
               tabs[0].id,
               {
@@ -159,7 +189,10 @@ twpConfig
                 targetLanguage: selectedButton.value || "original",
                 persistSite: selectedButton.value !== "original",
               },
-              checkedLastError
+              () => {
+                if (chrome.runtime.lastError) status("workspaceUnavailable", true);
+                else status(selectedButton.value === "original" ? "workspaceOriginal" : "workspaceRequested");
+              }
             );
           }
         );
@@ -167,10 +200,7 @@ twpConfig
     });
 
     $("#btnRetranslatePage").onclick = () => {
-      const targetLanguage =
-        currentPageLanguage && currentPageLanguage !== "original"
-          ? currentPageLanguage
-          : twpConfig.get("targetLanguages")[0];
+      const targetLanguage = $("#quickTarget").value || twpConfig.get("targetLanguages")[0];
       currentPageLanguage = targetLanguage;
       currentPageLanguageState = "translated";
       twpConfig.setTargetLanguage(targetLanguage);
@@ -186,6 +216,7 @@ twpConfig
           currentWindow: true,
         },
         (tabs) => {
+        if (!tabs || !tabs[0] || !tabs[0].url) { checkedLastError(); return; }
           chrome.tabs.sendMessage(
             tabs[0].id,
             {
@@ -193,15 +224,47 @@ twpConfig
               targetLanguage,
               persistSite: true,
             },
-            checkedLastError
+            () => {
+              if (chrome.runtime.lastError) status("workspaceUnavailable", true);
+              else status("workspaceRequested");
+            }
           );
         }
       );
     };
 
+    const languageList = twpLang.getLanguageList();
+    Object.entries(languageList).sort((a,b) => a[1].localeCompare(b[1])).forEach(([code,name]) => {
+      const option = document.createElement("option");
+      option.value = code; option.textContent = name;
+      $("#quickTarget").appendChild(option);
+    });
+    $("#quickTarget").value = twpConfig.get("targetLanguages")[0];
+    $("#quickTarget").onchange = event => {
+      twpConfig.setTargetLanguage(event.target.value, true);
+      twpButtons[1].value = event.target.value;
+      twpButtons[1].textContent = twpI18n.getMessage("btnTranslate");
+    };
+    const availableServices = twpConfig.get("enabledServices").filter(name => name !== "deepl");
+    if (!availableServices.includes(currentPageTranslatorService)) availableServices.push(currentPageTranslatorService);
+    availableServices.forEach(name => {
+      const option = document.createElement("option");
+      option.value = name; option.textContent = getServiceDisplayName(name);
+      $("#quickService").appendChild(option);
+    });
+    $("#quickService").value = currentPageTranslatorService;
+    $("#quickService").onchange = event => {
+      currentPageTranslatorService = event.target.value;
+      twpConfig.set("pageTranslatorService", currentPageTranslatorService);
+      updateInterface();
+      if (pageAvailable) chrome.tabs.query({ active: true, currentWindow: true }, tabs => {
+        if (!tabs[0]) return;
+        chrome.tabs.sendMessage(tabs[0].id, { action: "swapTranslationService", newServiceName: currentPageTranslatorService }, checkedLastError);
+      });
+    };
     let targetLanguages = twpConfig.get("targetLanguages");
     twpButtons[1].value = targetLanguages[0];
-    twpButtons[1].textContent = twpLang.codeToLanguage(targetLanguages[0]);
+    twpButtons[1].textContent = twpI18n.getMessage("btnTranslate");
 
     chrome.tabs.query(
       {
@@ -209,6 +272,7 @@ twpConfig
         currentWindow: true,
       },
       (tabs) => {
+        if (!tabs || !tabs[0] || !tabs[0].url) { checkedLastError(); return; }
         chrome.tabs.sendMessage(
           tabs[0].id,
           {
@@ -226,6 +290,7 @@ twpConfig
               originalTabLanguage = tabLanguage || "und";
               $("#originalLanguageName").textContent =
                 twpLang.codeToLanguage(originalTabLanguage);
+              updateInterface();
             }
           }
         );
@@ -284,6 +349,7 @@ twpConfig
     );
 
     function updateInterface() {
+      $("#quickService").value = currentPageTranslatorService;
       if (currentPageTranslatorService == "yandex") {
         $("#btnOptions option[value='translateInExternalSite']").textContent =
           twpI18n.getMessage("msgOpenOnYandexTranslator");
@@ -350,6 +416,7 @@ twpConfig
           twpLang.codeToLanguage(originalTabLanguage)
         );
         $("#cbAlwaysTranslateThisLang").removeAttribute("disabled");
+        $("#lblShowTranslatedWhenHoveringThisLang").textContent = twpI18n.getMessage("lblShowTranslatedWhenHoveringThisLang", twpLang.codeToLanguage(originalTabLanguage));
 
         $("#cbShowTranslatedWhenHoveringThisLang").checked =
           twpConfig
@@ -376,80 +443,8 @@ twpConfig
     }
     updateInterface();
 
-    function enableDarkMode() {
-      if (!$("#darkModeElement")) {
-        const el = document.createElement("style");
-        el.setAttribute("id", "darkModeElement");
-        el.setAttribute("rel", "stylesheet");
-        el.textContent = `
-            body {
-                color: rgb(231, 230, 228) !important;
-                background-color: #181a1b !important;
-            }
-
-            .popupShell,
-            .customOption {
-                color: rgb(231, 230, 228) !important;
-                background-color: #181a1b !important;
-                border-color: #3a3f42 !important;
-            }
-
-            .languageTabs,
-            .footerService {
-                border-color: #3a3f42 !important;
-            }
-
-            .footerService,
-            .customOption:hover,
-            .actionButton:hover {
-                color: rgb(231, 230, 228) !important;
-                background-color: #25282a !important;
-            }
-            
-            .mdiv, .md, {
-                background-color: rgb(231, 230, 228);
-            }
-
-            .menuDot {
-                background-image:
-                    radial-gradient(rgb(231, 230, 228) 2px, transparent 2px),
-                    radial-gradient(rgb(231, 230, 228) 2px, transparent 2px),
-                    radial-gradient(rgb(231, 230, 228) 2px, transparent 2px);
-            }
-
-            #btnSwitchInterfaces:hover, #divMenu:hover {
-                background-color: #454a4d !important;
-                color: rgb(231, 230, 228) !important;
-            }
-            
-            select {
-                color: rgb(231, 230, 228) !important;
-                background-color: #181a1b !important;
-            }
-
-            hr {
-                border-color: #666;
-            }
-
-            .arrow {
-                border-color: rgb(231, 230, 228);
-            }
-
-            #btnImproveTranslation {
-              color: rgb(231, 230, 228) !important;
-              background-color: #181a1b !important;
-              border: 1px solid #454a4d !important;
-            }
-            `;
-        document.head.appendChild(el);
-      }
-    }
-
-    function disableDarkMode() {
-      if ($("#darkModeElement")) {
-        $("#darkModeElement").remove();
-      }
-    }
+    function enableDarkMode() { document.body.classList.add("dark"); }
+    function disableDarkMode() { document.body.classList.remove("dark"); }
 
     switch (twpConfig.get("darkMode")) {
       case "auto":
@@ -475,6 +470,7 @@ twpConfig
         currentWindow: true,
       },
       (tabs) => {
+        if (!tabs || !tabs[0] || !tabs[0].url) { checkedLastError(); return; }
         $("#cbAlwaysTranslateThisLang").addEventListener("change", (e) => {
           const hostname = new URL(tabs[0].url).hostname;
           if (e.target.checked) {
@@ -558,6 +554,7 @@ twpConfig
           currentWindow: true,
         },
         (tabs) => {
+        if (!tabs || !tabs[0] || !tabs[0].url) { checkedLastError(); return; }
           const hostname = new URL(tabs[0].url).hostname;
           switch (btnOptions.value) {
             case "changeLanguage":
@@ -622,6 +619,7 @@ twpConfig
                   currentWindow: true,
                 },
                 (tabs) => {
+        if (!tabs || !tabs[0] || !tabs[0].url) { checkedLastError(); return; }
                   if (currentPageTranslatorService === "yandex") {
                     tabsCreate(
                       `https://translate.yandex.com/translate?view=compact&url=${encodeURIComponent(
@@ -656,6 +654,7 @@ twpConfig
         currentWindow: true,
       },
       (tabs) => {
+        if (!tabs || !tabs[0] || !tabs[0].url) { checkedLastError(); return; }
         const hostname = new URL(tabs[0].url).hostname;
         const textNever = twpI18n.getMessage("btnNeverTranslate");
         if (twpConfig.get("neverTranslateSites").indexOf(hostname) === -1) {

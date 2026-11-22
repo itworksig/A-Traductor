@@ -131,6 +131,7 @@ selectService.onclick = async (e) => {
 $ = document.querySelector.bind(document);
 
 function disableDarkMode() {
+  document.body.classList.remove("dark");
   if (!$("#lightModeElement")) {
     const el = document.createElement("style");
     el.setAttribute("id", "lightModeElement");
@@ -153,6 +154,7 @@ function disableDarkMode() {
 }
 
 function enableDarkMode() {
+  document.body.classList.add("dark");
   if ($("#lightModeElement")) $("#lightModeElement").remove();
 }
 

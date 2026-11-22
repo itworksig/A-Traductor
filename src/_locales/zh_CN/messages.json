@@ -520,5 +520,53 @@
   },
   "msgAiPromptTechnical": {
     "message": "技术文档"
+  },
+  "workspaceSubtitle": {
+    "message": "让语言不再成为距离"
+  },
+  "workspacePage": {
+    "message": "网页翻译"
+  },
+  "workspaceText": {
+    "message": "文本翻译"
+  },
+  "workspaceDocument": {
+    "message": "文档翻译"
+  },
+  "workspaceReady": {
+    "message": "准备好翻译当前网页"
+  },
+  "workspaceTarget": {
+    "message": "目标语言"
+  },
+  "workspaceService": {
+    "message": "翻译服务"
+  },
+  "workspaceReading": {
+    "message": "阅读偏好与网站规则"
+  },
+  "workspaceHoverSite": {
+    "message": "在此网站悬停时显示译文"
+  },
+  "workspaceUnavailable": {
+    "message": "无法连接此页面。请打开普通网页或刷新页面后重试。"
+  },
+  "workspaceRequested": {
+    "message": "已请求翻译 · 随时可以恢复原文"
+  },
+  "workspaceOriginal": {
+    "message": "正在显示原文"
+  },
+  "workspaceActive": {
+    "message": "网页翻译已开启"
+  },
+  "workspaceSelection": {
+    "message": "显示划词翻译按钮"
+  },
+  "workspaceOriginalHover": {
+    "message": "悬停时显示原文"
+  },
+  "workspaceTranslationError": {
+    "message": "翻译失败，请检查网络、服务设置或 API 密钥后重试。"
   }
 }

@@ -24,8 +24,11 @@ twpConfig
             source,
           },
           (response) => {
-            checkedLastError();
-            resolve(response);
+            if (chrome.runtime.lastError || typeof response !== "string") {
+              reject(new Error("Translation unavailable"));
+            } else {
+              resolve(response);
+            }
           }
         );
       });
@@ -36,6 +39,7 @@ twpConfig
     let currentTextTranslatorService = twpConfig.get("textTranslatorService");
 
     function disableDarkMode() {
+      document.body.classList.remove("dark");
       if (!document.getElementById("lightModeElement")) {
         const el = document.createElement("style");
         el.setAttribute("id", "lightModeElement");
@@ -62,8 +66,9 @@ twpConfig
     }
 
     function enableDarkMode() {
-      if (document.getElementById("#lightModeElement")) {
-        document.getElementById("#lightModeElement").remove();
+      document.body.classList.add("dark");
+      if (document.getElementById("lightModeElement")) {
+        document.getElementById("lightModeElement").remove();
         document.querySelector("#listenTranslated svg").style = "fill: black";
         document.querySelector("#listenOriginal svg").style = "fill: black";
       }
@@ -440,8 +445,15 @@ twpConfig
       }
     });
 
+    let translationRequest = 0;
     function translateText() {
+      const request = ++translationRequest;
       stopAudio();
+      if (!eOrigText.textContent.trim()) {
+        eTextTranslated.textContent = "";
+        return;
+      }
+      eTextTranslated.textContent = twpI18n.getMessage("msgPleaseWait");
 
       backgroundTranslateSingleText(
         currentTextTranslatorService,
@@ -449,12 +461,15 @@ twpConfig
         currentTargetLanguage,
         eOrigText.textContent
       ).then((result) => {
+        if (request !== translationRequest) return;
         if (twpLang.isRtlLanguage(currentTargetLanguage)) {
           eTextTranslated.setAttribute("dir", "rtl");
         } else {
           eTextTranslated.setAttribute("dir", "ltr");
         }
         eTextTranslated.textContent = result;
+      }).catch(() => {
+        if (request === translationRequest) eTextTranslated.textContent = twpI18n.getMessage("workspaceTranslationError");
       });
     }
 

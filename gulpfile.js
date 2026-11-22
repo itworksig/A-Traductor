@@ -155,7 +155,7 @@ gulp.task("firefox-self-hosted", (cb) => {
 
 gulp.task("firefox-zip", () => {
   return gulp
-    .src([`build/${firefox_folder_name}/**/*`], { encoding: false })
+    .src([`build/${firefox_folder_name}/**/*`, `!build/${firefox_folder_name}/chrome_manifest.json`], { encoding: false })
     .pipe(zip(`A-Traductor_${version}_Firefox.zip`))
     .pipe(gulp.dest("build"));
 });
@@ -223,4 +223,15 @@ gulp.task(
   )
 );
 
-gulp.task("default", gulp.series("clean", "firefox-build", "chrome-build"));
+gulp.task("release-artifacts", (cb) => {
+  const crypto = require("crypto");
+  const xpi = `A-Traductor_${version}_Firefox-unsigned.xpi`;
+  fs.copyFileSync(`build/${firefox_folder_name}.zip`, `build/${xpi}`);
+  fs.copyFileSync(`docs/RELEASE-${version}.md`, "build/INSTALL.md");
+  const files = [`${chromium_folder_name}.zip`, `${firefox_folder_name}.zip`, xpi];
+  fs.writeFileSync("build/SHA256SUMS.txt", files.map(file =>
+    crypto.createHash("sha256").update(fs.readFileSync(`build/${file}`)).digest("hex") + "  " + file
+  ).join("\n") + "\n");
+  cb();
+});
+gulp.task("default", gulp.series("clean", "firefox-build", "chrome-build", "release-artifacts"));

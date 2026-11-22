@@ -739,3 +739,22 @@ select {
     justify-content: flex-start;
   }
 }
+
+/* v10: calm workspace, compact navigation and readable forms. */
+:root { --accent:#167568; --accent-strong:#105c50; --accent-soft:#eaf5f1; --canvas:#f5f6f8; --ink:#202b36; --muted:#697680; --stroke:#e2e7eb; --stroke-strong:#cbd6d1; --shadow-soft:none; --shadow-card:none; }
+#sideBar { background:#fff; border-right:1px solid var(--stroke); box-shadow:none; }
+#sideBar h3 { color:var(--ink); font-size:20px; }
+#sideBar .w3-padding-64 { padding-top:24px!important; }
+#sideBar .w3-button { color:var(--muted)!important; font-size:14px; font-weight:500; border-radius:8px!important; }
+#sideBar .w3-button:hover, #sideBar .w3-light-grey { background:var(--accent-soft)!important; color:var(--accent)!important; transform:none; }
+.w3-main { background:var(--canvas); padding:0 36px 48px; }
+.w3-main > div > .w3-container { border-color:var(--stroke); border-radius:14px; padding:24px 28px 36px; }
+#itemSelectedName { font-size:27px; font-weight:650; }
+.settings-panel, .rule-card { background:var(--panel-soft); border-radius:12px; padding:20px; }
+.ai-provider-card { background:var(--panel); border-radius:10px; box-shadow:none; }
+.ai-provider-title label, .settings-panel-header h4 { font-size:17px; font-weight:650; }
+.w3-blue, .w3-blue:hover { background:var(--accent)!important; box-shadow:none!important; transform:none; }
+.w3-select, .w3-input, textarea, .w3-button { border-radius:8px!important; }
+input[type="checkbox"] { accent-color:var(--accent); }
+:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+@media(max-width:600px) { .w3-main { padding:0 12px 24px; } .w3-main > div > .w3-container { padding:18px 14px; } .ai-provider-grid { grid-template-columns:minmax(0,1fr); } }

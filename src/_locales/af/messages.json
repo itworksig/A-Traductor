@@ -520,5 +520,53 @@
   },
   "msgAiPromptTechnical": {
     "message": "Technical document"
+  },
+  "workspaceSubtitle": {
+    "message": "Your translation workspace"
+  },
+  "workspacePage": {
+    "message": "Web page"
+  },
+  "workspaceText": {
+    "message": "Text"
+  },
+  "workspaceDocument": {
+    "message": "Document"
+  },
+  "workspaceReady": {
+    "message": "Ready to translate"
+  },
+  "workspaceTarget": {
+    "message": "Translate to"
+  },
+  "workspaceService": {
+    "message": "Translation service"
+  },
+  "workspaceReading": {
+    "message": "Reading preferences"
+  },
+  "workspaceHoverSite": {
+    "message": "Translate on hover on this site"
+  },
+  "workspaceUnavailable": {
+    "message": "This page cannot be reached. Open a web page or refresh it, then try again."
+  },
+  "workspaceRequested": {
+    "message": "Translation requested · you can restore the original anytime"
+  },
+  "workspaceOriginal": {
+    "message": "Showing the original page"
+  },
+  "workspaceActive": {
+    "message": "Page translation is active"
+  },
+  "workspaceSelection": {
+    "message": "Show the selected-text translation button"
+  },
+  "workspaceOriginalHover": {
+    "message": "Show original text on hover"
+  },
+  "workspaceTranslationError": {
+    "message": "Translation failed. Check your connection, service settings or API key and try again."
   }
 }

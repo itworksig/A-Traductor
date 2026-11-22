@@ -75,11 +75,12 @@
       padding-bottom: 2px;
     }
   </style>
+  <link rel="stylesheet" href="workspace.css">
 </head>
 
-<body>
+<body><nav class="workspaceNav" aria-label="Translation"><a href="popup.html" class="" data-i18n="workspacePage">Page</a><a href="popup-translate-text.html" class="active" data-i18n="workspaceText">Text</a><a href="popup-translate-document.html" class="" data-i18n="workspaceDocument">Document</a></nav>
   <div>
-    <ul style="position: absolute; top: 0px; right: 28px;"><li style="padding-top: 6px; padding-bottom: 2px; fill: white" title="Listen" data-i18n-title="btnListen" id="listenOriginal">
+    <ul style="position: absolute; top: 78px; right: 28px;"><li style="padding-top: 6px; padding-bottom: 2px; fill: white" title="Listen" data-i18n-title="btnListen" id="listenOriginal">
       <svg id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="10px" height="10px" viewBox="0 0 93.038 93.038"
         style="enable-background:new 0 0 93.038 93.038;" xml:space="preserve">
       <g>
@@ -98,7 +99,7 @@
       </svg>
     </li></ul>
     <div id="eOrigTextDiv">
-      <div id="eOrigText" contenteditable="true" spellcheck="false" dir="auto"></div>
+      <div id="eOrigText" role="textbox" aria-label="Text to translate" data-placeholder="输入或粘贴文字 / Type or paste text" contenteditable="true" spellcheck="false" dir="auto"></div>
       <hr />
     </div>
     <div id="eTextTranslated" dir="auto"></div>

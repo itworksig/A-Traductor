@@ -7,3 +7,6 @@ result
 *.zip
 .DS_Store
 store-screenshots/_html/
+
+.playwright-mcp/
+output/

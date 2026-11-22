@@ -3,15 +3,17 @@
   "default_locale": "en",
   "name": "A-Traductor",
   "description": "__MSG_extensionDescription__",
-  "version": "9.9.0.3",
+  "version": "10.0.0",
   "homepage_url": "https://github.com/itworksig/A-Traductor",
   "browser_specific_settings": {
     "gecko": {
       "id": "{42667e6f-5bf8-4fdc-8816-f5cc757e7f54}",
       "data_collection_permissions": {
-        "required": ["websiteContent"]
+        "required": [
+          "websiteContent"
+        ]
       },
-      "strict_min_version": "64.0"
+      "strict_min_version": "109.0"
     }
   },
   "commands": {
@@ -69,9 +71,18 @@
     "64": "/icons/icon-64.png",
     "128": "/icons/icon-128.png"
   },
-  "permissions": ["storage", "activeTab", "contextMenus", "webRequest"],
-  "host_permissions": ["<all_urls>"],
-  "optional_permissions": ["webNavigation"],
+  "permissions": [
+    "storage",
+    "activeTab",
+    "contextMenus",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "optional_permissions": [
+    "webNavigation"
+  ],
   "web_accessible_resources": [
     {
       "resources": [
@@ -82,12 +93,14 @@
         "/icons/swap-32.png",
         "/contentScript/css/*"
       ],
-      "matches": ["<all_urls>"]
+      "matches": [
+        "<all_urls>"
+      ]
     }
   ],
   "options_ui": {
     "page": "/options/options.html",
-    "open_in_tab": false,
+    "open_in_tab": true,
     "browser_style": false
   },
   "action": {
@@ -102,13 +115,19 @@
   },
   "content_scripts": [
     {
-      "matches": ["<all_urls>"],
+      "matches": [
+        "<all_urls>"
+      ],
       "run_at": "document_start",
       "all_frames": false,
-      "js": ["/contentScript/checkScriptIsInjected.js"]
+      "js": [
+        "/contentScript/checkScriptIsInjected.js"
+      ]
     },
     {
-      "matches": ["<all_urls>"],
+      "matches": [
+        "<all_urls>"
+      ],
       "run_at": "document_start",
       "all_frames": true,
       "match_about_blank": true,
@@ -121,7 +140,9 @@
       ]
     },
     {
-      "matches": ["<all_urls>"],
+      "matches": [
+        "<all_urls>"
+      ],
       "run_at": "document_end",
       "all_frames": true,
       "match_about_blank": true,
@@ -134,16 +155,24 @@
       ]
     },
     {
-      "matches": ["<all_urls>"],
+      "matches": [
+        "<all_urls>"
+      ],
       "run_at": "document_end",
       "all_frames": false,
-      "js": ["/contentScript/popupMobile.js"]
+      "js": [
+        "/contentScript/popupMobile.js"
+      ]
     },
     {
-      "matches": ["https://www.deepl.com/translator*"],
+      "matches": [
+        "https://www.deepl.com/translator*"
+      ],
       "run_at": "document_end",
       "all_frames": false,
-      "js": ["/contentScript/deepl.js"]
+      "js": [
+        "/contentScript/deepl.js"
+      ]
     }
   ],
   "background": {

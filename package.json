@@ -1,6 +1,6 @@
 {
   "name": "a-traductor",
-  "version": "9.9.0.3",
+  "version": "10.0.0",
   "browserslist": [
     "firefox 63",
     "chrome 70"

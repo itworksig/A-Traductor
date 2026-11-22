@@ -69,7 +69,7 @@ twpConfig
       $('a[href="' + hash + '"]').classList.add("w3-light-grey");
 
       let text;
-      text = twpI18n.getMessage("lblSettings");
+      text = document.querySelector('nav a[href="' + hash + '"]').textContent;
       $("#itemSelectedName").textContent = text;
 
       if (sideBarIsVisible) {

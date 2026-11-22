@@ -10,6 +10,17 @@
 
 <body>
     <main class="popupShell">
+        <header class="brand"><img src="/icons/icon-32.png" alt=""><div><strong>A-Traductor</strong><small data-i18n="workspaceSubtitle">Your translation workspace</small></div></header>
+        <nav class="workspaceNav" aria-label="Translation">
+          <a class="active" href="popup.html" data-i18n="workspacePage">Web page</a>
+          <a href="popup-translate-text.html" data-i18n="workspaceText">Text</a>
+          <a href="popup-translate-document.html" data-i18n="workspaceDocument">Document</a>
+        </nav>
+        <p id="pageStatus" role="status" aria-live="polite" data-i18n="workspaceReady">Ready to translate</p>
+        <div class="translationFields">
+          <label><span data-i18n="workspaceTarget">Translate to</span><select id="quickTarget"></select></label>
+          <label><span data-i18n="workspaceService">Translation service</span><select id="quickService"></select></label>
+        </div>
         <div class="popupActions">
             <div class="actionButton" id="divMenu" title="Options" data-i18n-title="btnOptions">
                 <button id="btnMenu" type="button" aria-label="Options">
@@ -38,7 +49,7 @@
             </button>
         </div>
 
-        <section class="languageTabs" data-popupPanelSection="0">
+        <section class="languageTabs">
             <button class="tabButton w3-buttonSelected" title="Show original" data-i18n-title="btnRestore"
                 value="original">
                 <span class="tabLabel" data-i18n="btnMobileOriginal">Original</span>
@@ -56,23 +67,24 @@
             </label>
         </section>
 
-        <section class="popupHiddenControls" hidden>
-            <input type="checkbox" class="w3-check" id="cbAlwaysTranslateThisSite">
-            <input type="checkbox" class="w3-check" id="cbShowTranslateSelectedButton">
-            <input type="checkbox" class="w3-check" id="cbShowOriginalWhenHovering">
-            <input type="checkbox" class="w3-check" id="cbShowTranslatedWhenHoveringThisSite">
-            <input type="checkbox" class="w3-check" id="cbShowTranslatedWhenHoveringThisLang" disabled>
-            <label id="lblShowTranslatedWhenHoveringThisLang" for="cbShowTranslatedWhenHoveringThisLang"
+        <details class="readingControls"><summary data-i18n="workspaceReading">Reading preferences</summary><section class="popupHiddenControls">
+            <label class="toggleRow"><input type="checkbox" class="w3-check" id="cbAlwaysTranslateThisSite"><span data-i18n="btnAlwaysTranslate">btnAlwaysTranslate</span></label>
+            <label class="toggleRow"><input type="checkbox" class="w3-check" id="cbShowTranslateSelectedButton"><span data-i18n="workspaceSelection">lblShowTranslateSelectedButton</span></label>
+            <label class="toggleRow"><input type="checkbox" class="w3-check" id="cbShowOriginalWhenHovering"><span data-i18n="workspaceOriginalHover">lblShowOriginalTextWhenHovering</span></label>
+            <label class="toggleRow"><input type="checkbox" class="w3-check" id="cbShowTranslatedWhenHoveringThisSite"><span data-i18n="workspaceHoverSite">workspaceHoverSite</span></label>
+            <label class="toggleRow"><input type="checkbox" class="w3-check" id="cbShowTranslatedWhenHoveringThisLang" disabled>
+            <span id="lblShowTranslatedWhenHoveringThisLang"
                 data-i18n="lblShowTranslatedWhenHoveringThisLang" data-i18n-ph-value="">Show translation when hovering
-                over websites in</label>
+                over websites in</span></label>
             <div id="moreOrLess">
                 <div id="more"><span data-i18n="more">More</span></div>
                 <div id="less"><span data-i18n="less">Less</span></div>
             </div>
         </section>
 
+        </details>
         <footer class="footerService" id="divIconTranslate">
-            <span id="serviceFooterLabel">Google Translate</span>
+            <span id="serviceFooterLabel">Google Translate</span><button id="openSettings" data-i18n="lblSettings">Settings</button>
             <img id='iconTranslate' src="/icons/google-translate-32.png" hidden>
             <img id='iconSwap' src="/icons/swap-32.png" hidden>
         </footer>

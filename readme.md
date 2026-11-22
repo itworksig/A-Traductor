@@ -14,7 +14,8 @@ It supports classic translation providers such as Google, Bing, Yandex, and Deep
 - Test AI provider connectivity before using it.
 - Display the active translation provider in the popup.
 - Automatically translate selected languages or websites.
-- Modern Chrome-like popup interface.
+- Unified page, text, and document translation workspace with direct language/service selection.
+- Accessible reading preferences, clear connection errors, and consistent dark mode.
 - Firefox and Chromium builds.
 
 ## AI Translation
@@ -63,7 +64,7 @@ For local testing:
 1. Run `npm run build`.
 2. Open `about:debugging#/runtime/this-firefox`.
 3. Click **Load Temporary Add-on**.
-4. Select `build/A-Traductor_9.9.0.3_Firefox/manifest.json`.
+4. Select `build/A-Traductor_10.0.0_Firefox/manifest.json`.
 
 For release builds, use the generated Firefox package:
 
@@ -74,7 +75,7 @@ npm run build
 The package is created at:
 
 ```text
-build/A-Traductor_9.9.0.3_Firefox.zip
+build/A-Traductor_10.0.0_Firefox.zip
 ```
 
 ### Chromium, Chrome, Edge, Brave, Opera
@@ -85,12 +86,12 @@ For local testing:
 2. Open `chrome://extensions`.
 3. Enable **Developer mode**.
 4. Click **Load unpacked**.
-5. Select `build/A-Traductor_9.9.0.3_Chromium`.
+5. Select `build/A-Traductor_10.0.0_Chromium`.
 
 The Chromium package is created at:
 
 ```text
-build/A-Traductor_9.9.0.3_Chromium.zip
+build/A-Traductor_10.0.0_Chromium.zip
 ```
 
 ## Development
