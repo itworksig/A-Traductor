@@ -10,12 +10,20 @@ async (page) => {
     window.calls = [];
     window.saved = { uiLanguage:'zh-CN', targetLanguages:['zh-CN','en','ja'], targetLanguage:'zh-CN', darkMode:'no' };
     window.chrome = {
-      runtime:{ getURL:p=>location.origin+p, getManifest:()=>({version:'10.0.0',commands:{}}), sendMessage:(r,cb)=>cb?.(), openOptionsPage:()=>window.calls.push({action:'options'}), onMessage:{addListener:()=>{}} },
+      runtime:{ getURL:p=>location.origin+p, getManifest:()=>({version:'10.0.1',commands:{}}), sendMessage:(r,cb)=>cb?.(), openOptionsPage:()=>window.calls.push({action:'options'}), onMessage:{addListener:()=>{}} },
       storage:{local:{get:(k,cb)=>setTimeout(()=>cb(window.saved),0),set:o=>Object.assign(window.saved,o)},onChanged:{addListener:()=>{}}},
       i18n:{getAcceptLanguages:cb=>cb(['zh-CN']),getUILanguage:()=> 'zh-CN',getMessage:k=>messages[k]?.message||k,detectLanguage:(text,cb)=>cb({languages:[{language:'en',percentage:100}]})},
       tabs:{detectLanguage:(id,cb)=>cb("en"),query:(q,cb)=>setTimeout(()=>cb([{id:1,url:'https://example.com'}]),0),create:()=>{},sendMessage:(id,r,options,cb)=>{
         if(typeof options==='function') cb=options;
         window.calls.push(r);
+        if (["translatePage", "swapTranslationService"].includes(r.action)) {
+          setTimeout(() => {
+            chrome.runtime.lastError = { message: "The message port closed before a response was received." };
+            cb?.();
+            delete chrome.runtime.lastError;
+          }, 0);
+          return;
+        }
         const values={getOriginalTabLanguage:'en',getCurrentPageLanguage:'en',getCurrentPageLanguageState:'original',getCurrentPageTranslatorService:'google'};
         setTimeout(()=>cb?.(values[r.action]),0);
       }}
@@ -25,10 +33,20 @@ async (page) => {
   page.on('pageerror', e=>errors.push(e.message));
   await page.goto(origin+'/popup/popup.html');
   await page.waitForFunction(()=>document.querySelector('#quickTarget')?.options.length>10);
+  await page.locator('.tabButton[value="original"]').click();
+  await page.waitForFunction(()=>document.querySelector('#pageStatus').textContent.includes('正在显示原文'));
+  if (await page.locator('#pageStatus').evaluate(el=>el.classList.contains('error'))) throw Error('Restore falsely reported an unreachable page');
+  await page.locator('#quickTarget').selectOption('en');
+  if (!await page.locator('#sameLanguageHint').isVisible()) throw Error('Same-language hint missing');
+  await page.locator('#quickTarget').selectOption('zh-CN');
+  if (await page.locator('#sameLanguageHint').isVisible()) throw Error('Different-language hint is stale');
+  await page.locator('.tabButton').nth(1).click();
+  await page.waitForFunction(()=>window.calls.some(r=>r.action==='translatePage'&&r.targetLanguage==='zh-CN'));
   await page.locator('#quickTarget').selectOption('ja');
   await page.locator('.tabButton').nth(1).click();
   await page.locator('#quickTarget').selectOption('de');
   await page.locator('#btnRetranslatePage').click();
+  await page.waitForFunction(()=>document.querySelector('#pageStatus').textContent.includes('已请求翻译'));
   await page.locator('#quickService').selectOption('bing');
   await page.locator('summary').click();
   await page.locator('#cbShowTranslateSelectedButton').uncheck();
@@ -61,5 +79,5 @@ async (page) => {
   await page.waitForFunction(()=>document.querySelector('#pageStatus').classList.contains('error'));
   if(!await page.locator('#btnRetranslatePage').isDisabled()) throw Error('Unavailable page action is enabled');
   await context.close();
-  return {passed:['language selection','translate request','provider selection','reading preference persistence','keyboard menu dismissal','light/dark screenshots','text failure feedback','empty input','restricted page'],errors};
+  return {passed:['same-language hint','Chinese target delivered','restore without a reply','closed-port fallback','language selection','translate request','provider selection','reading preference persistence','keyboard menu dismissal','light/dark screenshots','text failure feedback','empty input','restricted page'],errors};
 }

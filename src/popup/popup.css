@@ -365,3 +365,5 @@ button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visib
 button:disabled { opacity:.45; cursor:not-allowed; }
 body.dark { --surface:#192322; --canvas:#111a19; --ink:#edf4f1; --muted:#a2b4ae; --line:#344641; --accent:#69cbb2; --soft:#233c34; color-scheme:dark; }
 body.dark .tabButton[value]:not([value="original"]) { color:#102c24; }
+
+#sameLanguageHint { margin:12px 0 0; padding:10px 12px; border-radius:8px; background:var(--soft); color:var(--accent); font-size:12px; line-height:1.5; }

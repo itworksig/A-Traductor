@@ -1783,8 +1783,10 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
           persistSite: request.persistSite === true,
         });
       }
+      sendResponse({ accepted: true });
     } else if (request.action === "restorePage") {
       pageTranslator.restorePage({ persistSite: false });
+      sendResponse({ accepted: true });
     } else if (request.action === "getOriginalTabLanguage") {
       pageTranslator.onGetOriginalTabLanguage(function () {
         sendResponse(originalTabLanguage);
@@ -1798,6 +1800,7 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
       sendResponse(currentPageTranslatorService);
     } else if (request.action === "swapTranslationService") {
       pageTranslator.swapTranslationService(request.newServiceName);
+      sendResponse({ accepted: true });
     } else if (request.action === "pickForceTranslateArea") {
       startForceTranslateAreaPicker(sendResponse, request.pickerHint);
       return true;
@@ -1828,6 +1831,7 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
       }
     } else if (request.action === "improveTranslation") {
       pageTranslator.improveTranslation(request);
+      sendResponse({ accepted: true });
     } else if (request.action === "getCurrentSourceLanguage") {
       sendResponse(currentSourceLanguage);
     } else if (request.action === "getDontSortResults") {

@@ -122,7 +122,7 @@ function testPersistentSiteTranslation() {
   );
   assert(
     popupJs.includes("event.currentTarget") &&
-      popupJs.includes('persistSite: selectedButton.value !== "original"'),
+      popupJs.includes('persistSite: selectedTargetLanguage !== "original"'),
     "Popup page translation must opt into persistent site translation"
   );
   assert(
@@ -291,5 +291,7 @@ testPersistentSiteTranslation();
 testForceTranslateRules();
 testOrderedPageTranslation();
 testManifestV3();
+
+require("./test-page-messaging.js");
 
 console.log("All project checks passed.");

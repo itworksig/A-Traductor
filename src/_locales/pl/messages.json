@@ -568,5 +568,8 @@
   },
   "workspaceTranslationError": {
     "message": "Translation failed. Check your connection, service settings or API key and try again."
+  },
+  "workspaceSameLanguage": {
+    "message": "The target matches the page language. Choose a different language to see a translation."
   }
 }

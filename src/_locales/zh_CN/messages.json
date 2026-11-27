@@ -568,5 +568,8 @@
   },
   "workspaceTranslationError": {
     "message": "翻译失败，请检查网络、服务设置或 API 密钥后重试。"
+  },
+  "workspaceSameLanguage": {
+    "message": "目标语言与网页原文相同。请选择其他语言（例如简体中文）查看译文。"
   }
 }

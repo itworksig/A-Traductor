@@ -69,20 +69,30 @@ twpConfig
       $("#pageStatus").textContent = twpI18n.getMessage(key);
       $("#pageStatus").classList.toggle("error", error);
     };
+    let commandRevision = 0;
+    function sendPageCommand(tabId, request, successStatus) {
+      const revision = ++commandRevision;
+      twpPageMessaging.sendCommand(tabId, request, (reachable) => {
+        if (revision !== commandRevision) return;
+        pageAvailable = reachable;
+        status(reachable ? successStatus : "workspaceUnavailable", !reachable);
+      });
+    }
     // Probe the top frame before enabling page actions. Restricted pages have no receiver.
     let pageAvailable = false;
     const pageButtons = [...document.querySelectorAll(".tabButton"), $("#btnRetranslatePage"), $("#btnImproveTranslation")];
     pageButtons.forEach(button => button.disabled = true);
     chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
-        if (!tabs || !tabs[0] || !tabs[0].url) { checkedLastError(); return; }
-      if (chrome.runtime.lastError || !tabs[0]?.id) {
+      if (chrome.runtime.lastError || !tabs?.[0]?.id) {
         status("workspaceUnavailable", true);
         return;
       }
       chrome.tabs.sendMessage(tabs[0].id, { action: "getCurrentPageLanguageState" }, { frameId: 0 }, state => {
         pageAvailable = !chrome.runtime.lastError && !!state;
         pageButtons.forEach(button => button.disabled = !pageAvailable);
-        status(pageAvailable ? (state === "translated" ? "workspaceActive" : "workspaceReady") : "workspaceUnavailable", !pageAvailable);
+        if (commandRevision === 0) {
+          status(pageAvailable ? (state === "translated" ? "workspaceActive" : "workspaceReady") : "workspaceUnavailable", !pageAvailable);
+        }
       });
     });
     let popupPanelSection = 0;
@@ -162,17 +172,18 @@ twpConfig
     twpButtons.forEach((button) => {
       button.addEventListener("click", (event) => {
         const selectedButton = event.currentTarget;
+        const selectedTargetLanguage = selectedButton.value;
         twpButtons.forEach((button) => {
           button.classList.remove("w3-buttonSelected");
         });
         selectedButton.classList.add("w3-buttonSelected");
 
-        currentPageLanguage = selectedButton.value;
+        currentPageLanguage = selectedTargetLanguage;
         if (currentPageLanguage === "original") {
           currentPageLanguageState = "original";
         } else {
           currentPageLanguageState = "translated";
-          twpConfig.setTargetLanguage(selectedButton.value);
+          twpConfig.setTargetLanguage(selectedTargetLanguage);
         }
 
         chrome.tabs.query(
@@ -182,17 +193,14 @@ twpConfig
           },
           (tabs) => {
         if (!tabs || !tabs[0] || !tabs[0].url) { checkedLastError(); return; }
-            chrome.tabs.sendMessage(
+            sendPageCommand(
               tabs[0].id,
               {
                 action: "translatePage",
-                targetLanguage: selectedButton.value || "original",
-                persistSite: selectedButton.value !== "original",
+                targetLanguage: selectedTargetLanguage || "original",
+                persistSite: selectedTargetLanguage !== "original",
               },
-              () => {
-                if (chrome.runtime.lastError) status("workspaceUnavailable", true);
-                else status(selectedButton.value === "original" ? "workspaceOriginal" : "workspaceRequested");
-              }
+              selectedTargetLanguage === "original" ? "workspaceOriginal" : "workspaceRequested"
             );
           }
         );
@@ -217,33 +225,38 @@ twpConfig
         },
         (tabs) => {
         if (!tabs || !tabs[0] || !tabs[0].url) { checkedLastError(); return; }
-          chrome.tabs.sendMessage(
+          sendPageCommand(
             tabs[0].id,
             {
               action: "translatePage",
               targetLanguage,
               persistSite: true,
             },
-            () => {
-              if (chrome.runtime.lastError) status("workspaceUnavailable", true);
-              else status("workspaceRequested");
-            }
+            "workspaceRequested"
           );
         }
       );
     };
 
+    function updateLanguageHint() {
+      // Keep translation available for mixed-language pages; explain why a
+      // same-language request may leave the main page text unchanged.
+      $("#sameLanguageHint").hidden = originalTabLanguage === "und" ||
+        $("#quickTarget").value !== originalTabLanguage;
+    }
+    const preferredTargetLanguage = twpConfig.get("targetLanguage") || twpConfig.get("targetLanguages")[0];
     const languageList = twpLang.getLanguageList();
     Object.entries(languageList).sort((a,b) => a[1].localeCompare(b[1])).forEach(([code,name]) => {
       const option = document.createElement("option");
       option.value = code; option.textContent = name;
       $("#quickTarget").appendChild(option);
     });
-    $("#quickTarget").value = twpConfig.get("targetLanguages")[0];
+    $("#quickTarget").value = preferredTargetLanguage;
     $("#quickTarget").onchange = event => {
       twpConfig.setTargetLanguage(event.target.value, true);
       twpButtons[1].value = event.target.value;
       twpButtons[1].textContent = twpI18n.getMessage("btnTranslate");
+      updateLanguageHint();
     };
     const availableServices = twpConfig.get("enabledServices").filter(name => name !== "deepl");
     if (!availableServices.includes(currentPageTranslatorService)) availableServices.push(currentPageTranslatorService);
@@ -259,11 +272,10 @@ twpConfig
       updateInterface();
       if (pageAvailable) chrome.tabs.query({ active: true, currentWindow: true }, tabs => {
         if (!tabs[0]) return;
-        chrome.tabs.sendMessage(tabs[0].id, { action: "swapTranslationService", newServiceName: currentPageTranslatorService }, checkedLastError);
+        sendPageCommand(tabs[0].id, { action: "swapTranslationService", newServiceName: currentPageTranslatorService }, currentPageLanguageState === "translated" ? "workspaceRequested" : "workspaceOriginal");
       });
     };
-    let targetLanguages = twpConfig.get("targetLanguages");
-    twpButtons[1].value = targetLanguages[0];
+    twpButtons[1].value = preferredTargetLanguage;
     twpButtons[1].textContent = twpI18n.getMessage("btnTranslate");
 
     chrome.tabs.query(
@@ -349,6 +361,7 @@ twpConfig
     );
 
     function updateInterface() {
+      updateLanguageHint();
       $("#quickService").value = currentPageTranslatorService;
       if (currentPageTranslatorService == "yandex") {
         $("#btnOptions option[value='translateInExternalSite']").textContent =
