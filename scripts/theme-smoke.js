@@ -26,6 +26,14 @@ async (page) => {
       const accent=mode==='yes'?'rgb(105, 203, 178)':'rgb(22, 117, 104)';
       if(colors.buttons.some(color=>color!==accent)) throw Error(screen+' button mismatch '+JSON.stringify(colors));
       if(screen==='options/options.html') {
+        const mismatches=await page.evaluate(()=>{
+          const properties=['backgroundColor','color','borderRadius','borderTopWidth','fontSize','fontWeight','minHeight','paddingTop','paddingLeft'];
+          const reference=getComputedStyle(document.querySelector('#languages button'));
+          return [...document.querySelectorAll('.w3-main button')].filter(el=>properties.some(property=>getComputedStyle(el)[property]!==reference[property])).map(el=>el.id||el.textContent.trim());
+        });
+        if(mismatches.length)throw Error('Settings buttons differ from Languages: '+mismatches.join(', '));
+        await page.locator('#experimental').screenshot({path:'output/playwright/buttons-experimental-'+mode+'.png'});
+        await page.locator('#hotkeys').screenshot({path:'output/playwright/buttons-hotkeys-'+mode+'.png'});
         const contrast=await page.evaluate(()=>{
           const rgb=s=>s.match(/[\d.]+/g).slice(0,3).map(Number);
           const luminance=s=>rgb(s).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;}).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);

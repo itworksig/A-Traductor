@@ -2,12 +2,17 @@
   <img src="assets/brand/logo-v10.png" width="88" height="88" alt="A-Traductor logo">
   <h1>A-Traductor</h1>
   <p>Translate web pages, selected text, and documents with the services you choose.</p>
-  <p><strong>Version 10.0.2</strong> · Chrome & Firefox · Manifest V3 · MPL-2.0</p>
+  <p><strong>Version 10.0.3</strong> · Chrome & Firefox · Manifest V3 · MPL-2.0</p>
 </div>
 
 A-Traductor brings translation into your browser. Read a page in another language, translate a passage, or use an AI provider with your own model and prompt. Choose separate providers for page and text translation, and keep frequently used controls within reach.
 
 [Getting started](#getting-started) · [Translation providers](#translation-providers) · [AI setup](#ai-setup) · [Build from source](#build-from-source) · [Privacy](#privacy)
+
+## Updated in 10.0.3
+
+- All settings action buttons now match the Languages page: solid teal, rounded corners, and consistent sizing, typography, hover, and disabled states.
+- Updated shortcut management, LibreTranslate, DeepL, AI configuration, cache, and import/export actions.
 
 ## Updated in 10.0.2
 
@@ -72,7 +77,7 @@ First [build the extension](#build-from-source), then load the package for your 
 1. Open `chrome://extensions` in Chrome, or your browser's extensions page.
 2. Enable **Developer mode**.
 3. Click **Load unpacked**.
-4. Select `build/A-Traductor_10.0.2_Chromium`.
+4. Select `build/A-Traductor_10.0.3_Chromium`.
 5. Pin A-Traductor to the toolbar for quick access.
 
 If you have a Chromium ZIP package, extract it first and select the directory containing `manifest.json`.
@@ -83,7 +88,7 @@ To update an existing unpacked installation, replace its files with the new buil
 
 1. Open `about:debugging#/runtime/this-firefox`.
 2. Click **Load Temporary Add-on**.
-3. Select `build/A-Traductor_10.0.2_Firefox/manifest.json` or the generated Firefox ZIP.
+3. Select `build/A-Traductor_10.0.3_Firefox/manifest.json` or the generated Firefox ZIP.
 
 Temporary installations are removed when Firefox restarts. The generated `Firefox-unsigned.xpi` is **unsigned**; permanent installation in standard Firefox requires Mozilla signing. The manifest declares Firefox 109 or newer.
 
@@ -146,11 +151,11 @@ The build uses Gulp and Babel and produces:
 
 ```text
 build/
-├── A-Traductor_10.0.2_Chromium/
-├── A-Traductor_10.0.2_Chromium.zip
-├── A-Traductor_10.0.2_Firefox/
-├── A-Traductor_10.0.2_Firefox.zip
-├── A-Traductor_10.0.2_Firefox-unsigned.xpi
+├── A-Traductor_10.0.3_Chromium/
+├── A-Traductor_10.0.3_Chromium.zip
+├── A-Traductor_10.0.3_Firefox/
+├── A-Traductor_10.0.3_Firefox.zip
+├── A-Traductor_10.0.3_Firefox-unsigned.xpi
 ├── INSTALL.md
 └── SHA256SUMS.txt
 ```

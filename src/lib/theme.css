@@ -107,3 +107,37 @@ html[data-twp-ui] .w3-display-container.w3-padding.w3-margin-top > :is(.w3-displ
 }
 html[data-twp-ui] .w3-display-container.w3-padding.w3-margin-top > .w3-display-left { flex:1; min-width:0; }
 html[data-twp-ui] .w3-display-container.w3-padding.w3-margin-top > .w3-display-right { flex-shrink:0; }
+/* Every settings action shares the Languages page's solid rounded button. */
+html[data-twp-ui="settings"] .w3-main :is(button,.shortcut-button,.list .w3-button) {
+  appearance:none;
+  background:var(--twp-accent)!important;
+  color:var(--twp-on-accent)!important;
+  border:0!important;
+  border-radius:8px!important;
+  box-shadow:none!important;
+  min-height:40px;
+  padding:8px 16px!important;
+  font-family:var(--twp-font)!important;
+  font-size:14px!important;
+  font-weight:700!important;
+  line-height:24px;
+  text-align:center;
+  text-decoration:none;
+  vertical-align:middle;
+  white-space:normal;
+  cursor:pointer;
+  transition:filter 140ms ease;
+}
+html[data-twp-ui="settings"] .w3-main :is(button,.shortcut-button,.list .w3-button):hover {
+  background:var(--twp-accent)!important;
+  color:var(--twp-on-accent)!important;
+  filter:brightness(.94);
+}
+html[data-twp-ui="settings"] .w3-main :is(button,.shortcut-button,.list .w3-button):active {
+  filter:brightness(.88);
+}
+html[data-twp-ui="settings"] .w3-main :is(button:disabled,[aria-disabled="true"]) {
+  opacity:.5; cursor:not-allowed; filter:none;
+}
+html[data-twp-ui="settings"] .settings-actions { display:flex; flex-wrap:wrap; gap:10px; }
+html[data-twp-ui="settings"] .shortcut-button { padding:12px!important; min-width:40px; }

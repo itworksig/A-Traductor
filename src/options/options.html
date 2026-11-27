@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-twp-ui>
+<html data-twp-ui="settings">
 
 <head>
   <title>A-Traductor</title>
@@ -719,8 +719,10 @@
           <input type="text" id="libreKEY" placeholder="c02976e6-ec19-11ed-a05b-0242ac120003" style="width: 90%;"
             autocomplete="off" spellcheck="false"><br>
           <br>
-          <button id="addLibre">Add Libretranslate</button>
-          <button id="removeLibre">Remove Libretranslate</button>
+          <div class="settings-actions">
+            <button id="addLibre" type="button">Add Libretranslate</button>
+            <button id="removeLibre" type="button">Remove Libretranslate</button>
+          </div>
         </div>
         <hr>
         <div>
@@ -729,8 +731,10 @@
           <input type="text" id="deeplKEY" placeholder="7cad3e19-32b8-4cac-a03d-64f3c1e1c1be:fx" style="width: 90%;"
             autocomplete="off" spellcheck="false"><br>
           <br>
-          <button id="addDeepL">Add DeepL Free API</button>
-          <button id="removeDeepL">Remove DeepL Free API</button>
+          <div class="settings-actions">
+            <button id="addDeepL" type="button">Add DeepL Free API</button>
+            <button id="removeDeepL" type="button">Remove DeepL Free API</button>
+          </div>
           <p id="deeplApiResponse"></p>
         </div>
     </div>
