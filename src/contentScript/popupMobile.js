@@ -131,39 +131,11 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
 
     twpI18n.translateDocument(shadowRoot);
 
-    function enableDarkMode() {
-      if (!shadowRoot.getElementById("darkModeElement")) {
-        const el = document.createElement("style");
-        el.setAttribute("id", "darkModeElement");
-        el.setAttribute("rel", "stylesheet");
-        el.textContent = `
-                div, button, select, option {
-                    color: rgb(231, 230, 228);
-                    background-color: #181a1b !important;
-                }
-            
-                a {
-                    color: rgb(231, 230, 228) !important;
-                    background-color: #181a1b;
-                }
-            
-                .dropup-content a:hover {
-                    background-color: #454a4d;
-                }
-            
-                .menuDot {
-                    background-color: rgb(231, 230, 228) !important;
-                }
-                `;
-        shadowRoot.appendChild(el);
-      }
-    }
+    twpTheme.attach(shadowRoot);
 
-    function disableDarkMode() {
-      if (shadowRoot.getElementById("#darkModeElement")) {
-        shadowRoot.getElementById("#darkModeElement").remove();
-      }
-    }
+    function enableDarkMode() { twpTheme.refresh(); }
+
+    function disableDarkMode() { twpTheme.refresh(); }
 
     switch (twpConfig.get("darkMode")) {
       case "auto":
@@ -186,11 +158,11 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
     getElemById = shadowRoot.getElementById.bind(shadowRoot);
 
     if (pageLanguageState === "original") {
-      getElemById("btnOriginal").style.color = "#2196F3";
-      getElemById("btnTranslate").style.color = null;
+      getElemById("btnOriginal").style.setProperty("color", "var(--twp-accent)", "important");
+      getElemById("btnTranslate").style.removeProperty("color");
     } else {
-      getElemById("btnOriginal").style.color = null;
-      getElemById("btnTranslate").style.color = "#2196F3";
+      getElemById("btnOriginal").style.removeProperty("color");
+      getElemById("btnTranslate").style.setProperty("color", "var(--twp-accent)", "important");
     }
 
     function translatePage(targetLanguage = currentTargetLanguage) {
@@ -202,8 +174,8 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
       }
       pageTranslator.translatePage(targetLanguage);
 
-      getElemById("btnOriginal").style.color = null;
-      getElemById("btnTranslate").style.color = "#2196F3";
+      getElemById("btnOriginal").style.removeProperty("color");
+      getElemById("btnTranslate").style.setProperty("color", "var(--twp-accent)", "important");
     }
 
     // fill language list
@@ -282,8 +254,8 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
       pageTranslator.restorePage();
       if (!getElemById) return;
 
-      getElemById("btnOriginal").style.color = "#2196F3";
-      getElemById("btnTranslate").style.color = null;
+      getElemById("btnOriginal").style.setProperty("color", "var(--twp-accent)", "important");
+      getElemById("btnTranslate").style.removeProperty("color");
     };
 
     getElemById("btnTranslate").onclick = (e) => {

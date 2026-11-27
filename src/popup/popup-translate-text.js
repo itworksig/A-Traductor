@@ -38,41 +38,9 @@ twpConfig
     let currentTargetLanguage = twpConfig.get("targetLanguageTextTranslation");
     let currentTextTranslatorService = twpConfig.get("textTranslatorService");
 
-    function disableDarkMode() {
-      document.body.classList.remove("dark");
-      if (!document.getElementById("lightModeElement")) {
-        const el = document.createElement("style");
-        el.setAttribute("id", "lightModeElement");
-        el.setAttribute("rel", "stylesheet");
-        el.textContent = `
-            body {
-                color: rgb(0, 0, 0) !important;
-                background-color: rgb(215, 215, 215) !important;
-            }
-            .selected {
-                background-color: rgba(0, 0, 0, 0.6) !important;
-            }
-            hr {
-                width: 95%;
-                border: 1px rgba(0, 0, 0, 0.75) solid;
-            }
-            `;
-        document.body.appendChild(el);
-        document.querySelector("#listenTranslated svg").style =
-          "fill: rgb(0, 0, 0)";
-        document.querySelector("#listenOriginal svg").style =
-          "fill: rgb(0, 0, 0)";
-      }
-    }
+    function disableDarkMode() { twpTheme.refresh(); }
 
-    function enableDarkMode() {
-      document.body.classList.add("dark");
-      if (document.getElementById("lightModeElement")) {
-        document.getElementById("lightModeElement").remove();
-        document.querySelector("#listenTranslated svg").style = "fill: black";
-        document.querySelector("#listenOriginal svg").style = "fill: black";
-      }
-    }
+    function enableDarkMode() { twpTheme.refresh(); }
 
     switch (twpConfig.get("darkMode")) {
       case "auto":

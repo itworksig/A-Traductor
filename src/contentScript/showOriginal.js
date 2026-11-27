@@ -178,29 +178,11 @@ twpConfig.onReady(function () {
       shadowRoot.insertBefore(style, shadowRoot.getElementById("originalText"));
     }
 
-    function enableDarkMode() {
-      if (!shadowRoot.getElementById("darkModeElement")) {
-        const el = document.createElement("style");
-        el.setAttribute("id", "darkModeElement");
-        el.setAttribute("rel", "stylesheet");
-        el.textContent = `
-                    * {
-                        scrollbar-color: #202324 #454a4d;
-                    }
-                    #originalText {
-                        color: rgb(231, 230, 228) !important;
-                        background-color: #181a1b !important;
-                    }
-                `;
-        shadowRoot.appendChild(el);
-      }
-    }
+    twpTheme.attach(shadowRoot);
 
-    function disableDarkMode() {
-      if (shadowRoot.getElementById("#darkModeElement")) {
-        shadowRoot.getElementById("#darkModeElement").remove();
-      }
-    }
+    function enableDarkMode() { twpTheme.refresh(); }
+
+    function disableDarkMode() { twpTheme.refresh(); }
 
     switch (twpConfig.get("darkMode")) {
       case "auto":

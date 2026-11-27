@@ -456,8 +456,8 @@ twpConfig
     }
     updateInterface();
 
-    function enableDarkMode() { document.body.classList.add("dark"); }
-    function disableDarkMode() { document.body.classList.remove("dark"); }
+    function enableDarkMode() { twpTheme.refresh(); }
+    function disableDarkMode() { twpTheme.refresh(); }
 
     switch (twpConfig.get("darkMode")) {
       case "auto":

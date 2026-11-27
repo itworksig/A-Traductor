@@ -130,33 +130,9 @@ selectService.onclick = async (e) => {
 
 $ = document.querySelector.bind(document);
 
-function disableDarkMode() {
-  document.body.classList.remove("dark");
-  if (!$("#lightModeElement")) {
-    const el = document.createElement("style");
-    el.setAttribute("id", "lightModeElement");
-    el.setAttribute("rel", "stylesheet");
-    el.textContent = `
-        body {
-            color: rgb(0, 0, 0);
-            background-color: rgb(224, 224, 224);
-        }
-        .servicebutton, .sendbutton, .title {
-            background-color: rgba(0, 0, 0, 0.2);
-        }
-        
-        .servicebutton:hover, .sendbutton:hover {
-            background-color: rgba(0, 0, 0, 0.4);
-        }
-        `;
-    document.head.appendChild(el);
-  }
-}
+function disableDarkMode() { twpTheme.refresh(); }
 
-function enableDarkMode() {
-  document.body.classList.add("dark");
-  if ($("#lightModeElement")) $("#lightModeElement").remove();
-}
+function enableDarkMode() { twpTheme.refresh(); }
 
 twpConfig
   .onReady()

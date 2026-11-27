@@ -492,42 +492,11 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
       shadowRoot.getElementById("drag")
     );
 
-    function enableDarkMode() {
-      if (!shadowRoot.getElementById("darkModeElement")) {
-        const el = document.createElement("style");
-        el.setAttribute("id", "darkModeElement");
-        el.setAttribute("rel", "stylesheet");
-        el.textContent = `
-                * {
-                    scrollbar-color: #202324 #454a4d;
-                }
-                #eDivResult {
-                    color: rgb(231, 230, 228) !important;
-                    background-color: #181a1b !important;
-                }
-                hr {
-                    border-color: #666;
-                }
-                li:hover {
-                    color: rgb(231, 230, 228) !important;
-                    background-color: #454a4d !important;
-                }
-                .selected {
-                    background-color: #454a4d !important;
-                }
-                `;
-        shadowRoot.appendChild(el);
-        shadowRoot.querySelector("#listen svg").style =
-          "fill: rgb(231, 230, 228)";
-      }
-    }
+    twpTheme.attach(shadowRoot);
 
-    function disableDarkMode() {
-      if (shadowRoot.getElementById("#darkModeElement")) {
-        shadowRoot.getElementById("#darkModeElement").remove();
-        shadowRoot.querySelector("#listen svg").style = "fill: black";
-      }
-    }
+    function enableDarkMode() { twpTheme.refresh(); }
+
+    function disableDarkMode() { twpTheme.refresh(); }
 
     switch (twpConfig.get("darkMode")) {
       case "auto":

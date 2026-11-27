@@ -10,7 +10,7 @@ async (page) => {
     window.calls = [];
     window.saved = { uiLanguage:'zh-CN', targetLanguages:['zh-CN','en','ja'], targetLanguage:'zh-CN', darkMode:'no' };
     window.chrome = {
-      runtime:{ getURL:p=>location.origin+p, getManifest:()=>({version:'10.0.1',commands:{}}), sendMessage:(r,cb)=>cb?.(), openOptionsPage:()=>window.calls.push({action:'options'}), onMessage:{addListener:()=>{}} },
+      runtime:{ getURL:p=>location.origin+p, getManifest:()=>({version:'10.0.2',commands:{}}), sendMessage:(r,cb)=>cb?.(), openOptionsPage:()=>window.calls.push({action:'options'}), onMessage:{addListener:()=>{}} },
       storage:{local:{get:(k,cb)=>setTimeout(()=>cb(window.saved),0),set:o=>Object.assign(window.saved,o)},onChanged:{addListener:()=>{}}},
       i18n:{getAcceptLanguages:cb=>cb(['zh-CN']),getUILanguage:()=> 'zh-CN',getMessage:k=>messages[k]?.message||k,detectLanguage:(text,cb)=>cb({languages:[{language:'en',percentage:100}]})},
       tabs:{detectLanguage:(id,cb)=>cb("en"),query:(q,cb)=>setTimeout(()=>cb([{id:1,url:'https://example.com'}]),0),create:()=>{},sendMessage:(id,r,options,cb)=>{
@@ -58,7 +58,7 @@ async (page) => {
   if(state.saved.pageTranslatorService!=='bing'||state.saved.showTranslateSelectedButton!=='no'||!state.menuClosed) throw Error('Settings/menu regression');
   await page.locator('summary').click();
   await page.locator('.popupShell').screenshot({path:'output/playwright/popup-light.png'});
-  await page.evaluate(()=>document.body.classList.add('dark'));
+  await page.evaluate(()=>{twpConfig.set('darkMode','yes');twpTheme.refresh();});
   await page.locator('.popupShell').screenshot({path:'output/playwright/popup-dark.png'});
   await page.locator('a[href="popup-translate-text.html"]').click();
   await page.locator('#eOrigText').fill('Hello world');
