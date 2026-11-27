@@ -1,6 +1,6 @@
 {
   "extensionDescription": {
-    "message": "使用 Google 或 Yandex 即時翻譯您的網頁。"
+    "message": "使用 Google、Bing、Yandex 或 AI 翻譯網頁與選取文字，支援 DeepL 文字翻譯。"
   },
   "pageActionTitle": {
     "message": "翻譯此頁面"
